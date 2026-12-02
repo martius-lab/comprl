@@ -13,7 +13,7 @@ authors = [
 
 requires-python = ">=3.10"
 dependencies = [
-    "twisted==24.11.0",
+    "twisted",
     "numpy",
     "tomli; python_version<'3.11'",
     "openskill==6.0.2",
@@ -40,7 +40,7 @@ monitor = ["textual"]
 
 [dependency-groups]
 dev = [
-    "mypy", 
+    "mypy",
     "pytest",
     "ruff",
     "types-tabulate",

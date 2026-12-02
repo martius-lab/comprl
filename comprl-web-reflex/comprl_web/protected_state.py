@@ -275,7 +275,7 @@ class UserGamesState(ProtectedState):
         try:
             data = game_file_path.read_bytes()
         except Exception:
-            raise RuntimeError("Game file not found") from None
+            return rx.toast.error("Game file not found", position="top-center")
 
         return rx.download(filename=game_file_path.name, data=data)
 

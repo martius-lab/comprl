@@ -267,6 +267,9 @@ class UserGamesState(ProtectedState):
 
     @rx.event
     def download_game(self, game_id: str):
+        if not self.is_authenticated:
+            return reflex_local_auth.LoginState.redir
+
         game_file_path = self._get_game_file_path(game_id)
 
         try:

@@ -44,7 +44,7 @@ class ProtectedState(reflex_local_auth.LocalAuthState):
 
 class UserDashboardState(ProtectedState):
     game_statistics: GameStatistics = GameStatistics()
-    ranked_users: list[User] = []
+    _ranked_users: list[User] = []
 
     def on_load(self):
         super().on_load()
@@ -123,7 +123,7 @@ class UserDashboardState(ProtectedState):
     @rx.event
     def update_ranked_users(self) -> None:
         with get_session() as session:
-            self.ranked_users = get_ranked_users(session)  # type: ignore
+            self._ranked_users = get_ranked_users(session)  # type: ignore
 
     @rx.var(cache=True, initial_value=())
     def leaderboard_entries(self) -> Sequence[tuple[int, str, float, str]]:
@@ -134,7 +134,7 @@ class UserDashboardState(ProtectedState):
                 round(user.score(), 2),
                 f"{user.mu:.2f} / {user.sigma:.2f}",
             )
-            for i, user in enumerate(self.ranked_users)
+            for i, user in enumerate(self._ranked_users)
         ]
 
 

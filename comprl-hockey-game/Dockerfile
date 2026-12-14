@@ -1,7 +1,7 @@
 # =======================================
 # Stage 1: init
 # =======================================
-FROM ghcr.io/astral-sh/uv:0.9.8-python3.13-bookworm AS init
+FROM ghcr.io/astral-sh/uv:0.13.15-python3.13-trixie AS init
 
 WORKDIR /app
 

@@ -405,7 +405,7 @@ class COMPFactory(ServerFactory):
         self.server.on_stop()
         super().stopFactory()
 
-    def buildProtocol(self, addr: IAddress) -> Protocol | None:
+    def buildProtocol(self, addr: IAddress | None) -> Protocol | None:
         """Build the protocol for incoming connections.
 
         Args:
@@ -451,8 +451,8 @@ def launch_server(
     """
     log.info(f"Launching server on port {port}")
 
-    reactor.listenTCP(port, COMPFactory(server))  # type: ignore[attr-defined]
+    reactor.listenTCP(port, COMPFactory(server))  # type: ignore[arg-type]
 
     # setup and link the on_update event
     LoopingCall(server.on_update).start(update_interval)
-    reactor.run()  # type: ignore[attr-defined]
+    reactor.run()  # type: ignore[misc]

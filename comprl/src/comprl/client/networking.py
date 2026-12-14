@@ -166,4 +166,4 @@ def connect_agent(agent: IAgent, host: str = "localhost", port: int = 65335):
         ClientProtocol(agent),
         # we lose the protocol here, is this a problem?
     ).addErrback(__on_error)
-    reactor.run()  # type: ignore[attr-defined]
+    reactor.run()  # type: ignore[misc]

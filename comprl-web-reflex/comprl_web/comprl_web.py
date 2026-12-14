@@ -62,7 +62,7 @@ def registration() -> rx.Component:
     return standard_layout(reflex_local_auth.pages.register_page())
 
 
-app = rx.App(theme=rx.theme(has_background=True, accent_color="teal"))
+app = rx.App()
 app.add_page(
     user_dashboard.dashboard,
     route="/dashboard",

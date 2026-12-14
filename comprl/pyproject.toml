@@ -13,7 +13,7 @@ authors = [
 
 requires-python = ">=3.10"
 dependencies = [
-    "twisted==24.11.0",
+    "twisted",
     "numpy",
     "tomli; python_version<'3.11'",
     "openskill==6.0.2",
@@ -40,7 +40,7 @@ monitor = ["textual"]
 
 [dependency-groups]
 dev = [
-    "mypy", 
+    "mypy",
     "pytest",
     "ruff",
     "types-tabulate",
@@ -53,6 +53,12 @@ lsp = [
 
 [tool.setuptools.package-data]
 comprl = ["py.typed"]
+
+
+[tool.uv]
+# Do not depend on packages that are newer than the specified period.  This gives some
+# time for compromised releases being detected before we depend on them.
+exclude-newer = "3d"
 
 
 [tool.ruff]

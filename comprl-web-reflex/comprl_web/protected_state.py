@@ -44,7 +44,7 @@ class ProtectedState(reflex_local_auth.LocalAuthState):
 
 class UserDashboardState(ProtectedState):
     game_statistics: GameStatistics = GameStatistics()
-    ranked_users: list[User] = []
+    _ranked_users: list[User] = []
 
     def on_load(self):
         super().on_load()
@@ -123,7 +123,7 @@ class UserDashboardState(ProtectedState):
     @rx.event
     def update_ranked_users(self) -> None:
         with get_session() as session:
-            self.ranked_users = get_ranked_users(session)  # type: ignore
+            self._ranked_users = get_ranked_users(session)  # type: ignore
 
     @rx.var(cache=True, initial_value=())
     def leaderboard_entries(self) -> Sequence[tuple[int, str, float, str]]:
@@ -134,7 +134,7 @@ class UserDashboardState(ProtectedState):
                 round(user.score(), 2),
                 f"{user.mu:.2f} / {user.sigma:.2f}",
             )
-            for i, user in enumerate(self.ranked_users)
+            for i, user in enumerate(self._ranked_users)
         ]
 
 
@@ -267,12 +267,15 @@ class UserGamesState(ProtectedState):
 
     @rx.event
     def download_game(self, game_id: str):
+        if not self.is_authenticated:
+            return reflex_local_auth.LoginState.redir
+
         game_file_path = self._get_game_file_path(game_id)
 
         try:
             data = game_file_path.read_bytes()
         except Exception:
-            raise RuntimeError("Game file not found") from None
+            return rx.toast.error("Game file not found", position="top-center")
 
         return rx.download(filename=game_file_path.name, data=data)
 

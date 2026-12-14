@@ -19,6 +19,11 @@ config = CustomConfig(
     app_name="comprl_web",
     telemetry_enabled=False,
     show_built_with_reflex=False,
-    plugins=[rx.plugins.SitemapPlugin()],
+    plugins=[
+        rx.plugins.SitemapPlugin(),
+        rx.plugins.RadixThemesPlugin(
+            theme=rx.theme(has_background=True, accent_color="teal")
+        ),
+    ],
     comprl_config_path=comprl_config_path,
 )

@@ -36,7 +36,7 @@ class RegistrationState(LocalAuthState):
 
     success: bool = False
     error_message: str = ""
-    new_user_id: int = -1
+    _new_user_id: int = -1
 
     def set_success(self, val: bool):
         self.success = val
@@ -99,7 +99,7 @@ class RegistrationState(LocalAuthState):
             session.add(new_user)
             session.commit()
             session.refresh(new_user)
-            self.new_user_id = new_user.user_id
+            self._new_user_id = new_user.user_id
 
     def handle_registration(
         self, form_data
@@ -117,7 +117,7 @@ class RegistrationState(LocalAuthState):
             form_data["key"], username, password, form_data["confirm_password"]
         )
         if validation_errors:
-            self.new_user_id = -1
+            self._new_user_id = -1
             return validation_errors
 
         self._register_user(username, password)
@@ -126,7 +126,7 @@ class RegistrationState(LocalAuthState):
     async def successful_registration(self):
         """Set success and redirect to login page after a brief delay."""
         self.error_message = ""
-        self.new_user_id = -1
+        self._new_user_id = -1
         self.success = True
         yield
 

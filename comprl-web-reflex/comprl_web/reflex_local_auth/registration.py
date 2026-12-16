@@ -38,6 +38,9 @@ class RegistrationState(LocalAuthState):
     error_message: str = ""
     new_user_id: int = -1
 
+    def set_success(self, val: bool):
+        self.success = val
+
     def _validate_fields(
         self, registration_key: str, username: str, password: str, confirm_password: str
     ) -> rx.event.EventSpec | list[rx.event.EventSpec] | None:

@@ -1,5 +1,5 @@
 # Basic commands for starting/stopping the application via docker
-.PHONY: build up down logs reload
+.PHONY: build up-server up-bots stop-bots down logs reload
 
 build:
 	COMPOSE_BAKE=true docker compose build

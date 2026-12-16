@@ -9,14 +9,15 @@ services:
   app:
     environment:
       # this refers to the path inside the container (see binding added below)
-      COMPRL_CONFIG_PATH: /config.toml
+      COMPRL_CONFIG_PATH: /config.d/comprl.toml
+      REFLEX_SECRET_KEY: ${REFLEX_SECRET_KEY}
     build:
       context: ..
       dockerfile: ./comprl-web-reflex/Dockerfile
     volumes:
       - type: bind
-        source: ${COMPRL_CONFIG_PATH:-../comprl-hockey-game/config-docker.toml}
-        target: /config.toml
+        source: ${COMPRL_CONFIG_DIR_PATH:-../comprl-hockey-game/}
+        target: /config.d
         read_only: true
         bind:
           create_host_path: false
@@ -41,10 +42,10 @@ services:
       context: .
       dockerfile: Caddy.Dockerfile
       additional_contexts:
-        app_image: "service:app"
+        app: "service:app"
     volumes:
-      - caddy-data:/data/caddy
-      - caddy-config:/config/caddy
+      - caddy-data:/data
+      - caddy-config:/config
     restart: always
     depends_on:
       - app

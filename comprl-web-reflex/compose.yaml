@@ -42,10 +42,10 @@ services:
       context: .
       dockerfile: Caddy.Dockerfile
       additional_contexts:
-        app_image: "service:app"
+        app: "service:app"
     volumes:
-      - caddy-data:/data/caddy
-      - caddy-config:/config/caddy
+      - caddy-data:/data
+      - caddy-config:/config
     restart: always
     depends_on:
       - app

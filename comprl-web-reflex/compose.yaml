@@ -10,6 +10,7 @@ services:
     environment:
       # this refers to the path inside the container (see binding added below)
       COMPRL_CONFIG_PATH: /config.toml
+      REFLEX_SECRET_KEY: ${REFLEX_SECRET_KEY}
     build:
       context: ..
       dockerfile: ./comprl-web-reflex/Dockerfile
